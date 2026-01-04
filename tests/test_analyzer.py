@@ -24,3 +24,13 @@ def test_parse_invalid_log_line_returns_none():
 
     for line in invalid_lines:
         assert parse_line(line) is None
+
+
+def test_parse_extracts_key_value_fields():
+    line = "2026-01-04 21:30:10 ERROR Failed login for user=admin ip=1.2.3.4"
+
+    result = parse_line(line)
+
+    assert result is not None
+    assert result["fields"]["user"] == "admin"
+    assert result["fields"]["ip"] == "1.2.3.4"

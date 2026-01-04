@@ -1,6 +1,26 @@
 from datetime import datetime
 
 
+def extract_fields(message: str) -> dict[str, str]:
+    """
+    Extract key=value fields from a message string.
+    Example: "user=admin ip=1.2.3.4" -> {"user": "admin", "ip": "1.2.3.4"}
+    """
+    fields: dict[str, str] = {}
+
+    for token in message.split():
+        if "=" not in token:
+            continue
+
+        key, value = token.split("=", 1)
+        if not key or not value:
+            continue
+
+        fields[key] = value
+
+    return fields
+
+
 def parse_line(line: str) -> dict | None:
     """
     Parse a single log line into its components.
@@ -35,4 +55,5 @@ def parse_line(line: str) -> dict | None:
         "timestamp": timestamp,
         "level": level,
         "message": message,
+        "fields": extract_fields(message),
     }
