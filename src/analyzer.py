@@ -57,3 +57,32 @@ def parse_line(line: str) -> dict | None:
         "message": message,
         "fields": extract_fields(message),
     }
+def analyze_file(path: str) -> dict:
+    """
+    Analyze a log file and return summary statistics.
+    """
+    total_lines = 0
+    parsed_lines = 0
+    invalid_lines = 0
+    levels: dict[str, int] = {}
+
+    with open(path, "r", encoding="utf-8") as f:
+        for raw_line in f:
+            line = raw_line.rstrip("\n")
+            total_lines += 1
+
+            parsed = parse_line(line)
+            if parsed is None:
+                invalid_lines += 1
+                continue
+
+            parsed_lines += 1
+            level = parsed["level"]
+            levels[level] = levels.get(level, 0) + 1
+
+    return {
+        "total_lines": total_lines,
+        "parsed_lines": parsed_lines,
+        "invalid_lines": invalid_lines,
+        "levels": levels,
+    }
