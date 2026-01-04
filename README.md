@@ -9,4 +9,10 @@ A small Python CLI tool for parsing log files and summarizing key patterns
 - Summaries (counts, top messages, time ranges)
 - Export results to CSV/JSON
 
-## Usage (coming soon)
+## Usage
+
+Create or point to a log file, then run:
+
+```bat
+python -m src.cli path\to\your.log
+

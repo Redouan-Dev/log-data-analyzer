@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import sys
 
@@ -8,6 +9,11 @@ from src.analyzer import analyze_file
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Log & Data Analyzer")
     parser.add_argument("path", help="Path to the log file")
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Output the summary as JSON",
+    )
     return parser.parse_args()
 
 
@@ -21,6 +27,11 @@ def main() -> int:
 
     summary = analyze_file(path)
 
+    if args.json:
+        print(json.dumps(summary, indent=2))
+        return 0
+
+    # Human-readable output
     print("Summary")
     print("-------")
     print(f"Total lines  : {summary['total_lines']}")
@@ -30,9 +41,8 @@ def main() -> int:
 
     print("Counts by level")
     print("---------------")
-    levels = summary["levels"]
-    for level in sorted(levels):
-        print(f"{level:8} {levels[level]}")
+    for level in sorted(summary["levels"]):
+        print(f"{level:8} {summary['levels'][level]}")
 
     return 0
 
