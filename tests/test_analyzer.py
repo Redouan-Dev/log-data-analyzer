@@ -1,0 +1,12 @@
+from src.analyzer import parse_line
+
+
+def test_parse_valid_log_line():
+    line = "2026-01-04 21:30:10 ERROR Failed login for user=admin ip=1.2.3.4"
+
+    result = parse_line(line)
+
+    assert result is not None
+    assert result["timestamp"] == "2026-01-04 21:30:10"
+    assert result["level"] == "ERROR"
+    assert "Failed login" in result["message"]
